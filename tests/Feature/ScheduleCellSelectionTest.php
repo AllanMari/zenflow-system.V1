@@ -118,8 +118,12 @@ class ScheduleCellSelectionTest extends TestCase
             ->assertSee('openBulkEdit()', false)
             ->assertDontSee('Bulk Shift Assignment', false);
 
+        // The schedules page renders the current Manila week (Sun–Sat) by
+        // default. Assert against today, which is always within that week,
+        // instead of "tomorrow" (which falls in the next week on Saturdays).
+        $visibleDate = Carbon::today('Asia/Manila')->toDateString();
         foreach ([$this->therapistA, $this->therapistB] as $staff) {
-            $page->assertSee($staff->id . '|' . $this->date, false);
+            $page->assertSee($staff->id . '|' . $visibleDate, false);
         }
 
         $this->actingAs($this->receptionist)->get(route('receptionist.schedules'))->assertOk()->assertSee('>Select<', false);

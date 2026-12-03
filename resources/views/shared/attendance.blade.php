@@ -1862,7 +1862,7 @@ document.addEventListener('alpine:init', () => {
                 if (window.zenflowPdfPreview) {
                     const dlParams = new URLSearchParams(params);
                     dlParams.set('action', 'download');
-                    this.reportModalOpen = false;
+                    this.reportOpen = false;
                     window.zenflowPdfPreview.open({
                         reportKey: 'attendance_report',
                         streamUrl: url,
@@ -1872,6 +1872,7 @@ document.addEventListener('alpine:init', () => {
                     return;
                 }
 
+                this.reportOpen = false;
                 window.open(
                     url,
                     '_blank',
@@ -1882,6 +1883,7 @@ document.addEventListener('alpine:init', () => {
             }
 
 
+            this.reportOpen = false;
             window.location.href = url;
         },
 
@@ -1907,7 +1909,7 @@ document.addEventListener('alpine:init', () => {
             }
 
             window.location.href = this.reportXlsxUrl + '?' + params.toString();
-            this.reportModalOpen = false;
+            this.reportOpen = false;
         },
 
         exportCsv() {
@@ -1932,7 +1934,7 @@ document.addEventListener('alpine:init', () => {
             }
 
             window.location.href = this.reportCsvUrl + '?' + params.toString();
-            this.reportModalOpen = false;
+            this.reportOpen = false;
         },
 
 
